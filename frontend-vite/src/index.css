@@ -1,0 +1,448 @@
+@import "tailwindcss";
+
+/* Font imports */
+@layer components {
+  .glass-card {
+    @apply bg-white/25 rounded-2xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-[6.8px];
+  }
+  .hover-card-container {
+    @apply relative w-[190px] h-[254px] transition-all duration-200;
+  }
+  .hover-card-container:active {
+    @apply w-[180px] h-[245px];
+  }
+}
+
+/* Thin scrollbar */
+::-webkit-scrollbar {
+  width: 5px;  /* thin vertical scrollbar */
+  height: 5px; /* thin horizontal scrollbar */
+}
+
+/* Transparent track */
+::-webkit-scrollbar-track {
+  background: #111827;
+}
+
+/* Stylish visible thumb */
+::-webkit-scrollbar-thumb {
+  background: #111827;
+  border-radius: 8px;
+  border: 1px solid transparent; /* spacing around thumb */
+  background-clip: padding-box;
+  transition: background 0.5s ease;
+}
+
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #111827 #111827; /* thumb color, track color */
+}
+
+.container .box {
+  color: white;
+  position: relative;
+  font-family: sans-serif;
+}
+
+.container .box {
+  
+  padding: 1rem;
+  background-color: #ffffff13;
+  border: 1px solid rgba(255, 255, 255, 0.222);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border-radius: 0.7rem;
+  transition: all ease 0.3s;
+}
+
+.container .box {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.container .box .title {
+  font-size: 2rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+.container .box div strong {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.container .box div p {
+  margin: 0;
+  font-size: 0.9em;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+}
+
+.container .box div span {
+  font-size: 0.7rem;
+  font-weight: 300;
+}
+
+.container .box div span:nth-child(3) {
+  font-weight: 500;
+  margin-right: 0.2rem;
+}
+
+.container .box:hover {
+  box-shadow: 0px 0px 20px 1px #ffbb763f;
+  border: 1px solid rgba(255, 255, 255, 0.454);
+}
+
+
+.slide {
+  animation: slideEffect 0.5s ease-in-out;
+}
+
+.fade-slide {
+  animation: fadeSlideEffect 0.5s ease-in-out forwards;
+}
+
+@keyframes fadeSlideEffect {
+  0% {
+    opacity: 0;
+    transform: translateX(-20px); /* Slide from left */
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0); /* Slide to original position */
+  }
+}
+
+/* Add this CSS to your styles */
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.zoom-image {
+  transition: transform 0.3s ease;
+}
+
+.zoom-image:hover {
+  transform: scale(1.2); /* Adjust scale as needed */
+}
+
+.navbar {
+  animation: slideDown 0.5s ease-in-out forwards; /* Add this class for animation */
+}
+
+.group:hover .rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* Global styles */
+body {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  scroll-behavior: smooth;
+  font-family: Poppins;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.content-container {
+  flex: 1; /* Ensures content takes up the full remaining height */
+}
+
+.footer {
+  flex-shrink: 0;
+}
+
+/* Utilities */
+@layer utilities {
+  /* Continuous scroll with hover pause */
+  .animate-scroll {
+    @apply whitespace-nowrap gap-6 overflow-hidden;
+    animation: scroll 5s linear infinite;
+  }
+
+  .testimonial-card {
+    @apply w-52 h-48 text-center bg-white shadow-lg rounded-lg p-6 flex flex-col items-start;
+  }
+
+  /* Define keyframes for scroll animation */
+  @keyframes scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(calc(-100% / 4)); /* Adjust as needed for screen width */
+    }
+  }
+
+  /* Tailwind Config - Add these classes in your CSS file or use Tailwind's custom config */
+  .animate-wave-slow {
+    animation: moveForever 25s cubic-bezier(.55, .5, .45, .5) infinite;
+    animation-delay: -2s;
+    animation-duration: 7s;
+  }
+  
+  .animate-wave-medium {
+    animation: moveForever 25s cubic-bezier(.55, .5, .45, .5) infinite;
+    animation-delay: -3s;
+    animation-duration: 10s;
+  }
+
+  .animate-wave-fast {
+    animation: moveForever 25s cubic-bezier(.55, .5, .45, .5) infinite;
+    animation-delay: -4s;
+    animation-duration: 13s;
+  }
+
+  .animate-wave-slowest {
+    animation: moveForever 25s cubic-bezier(.55, .5, .45, .5) infinite;
+    animation-delay: -5s;
+    animation-duration: 20s;
+  }
+
+  @keyframes moveForever {
+    0% {
+      transform: translateX(-90px);
+    }
+    100% {
+      transform: translateX(85px);
+    }
+  }
+
+  /* Hover effect to pause animation */
+  .hover\:animate-paused:hover {
+    animation-play-state: paused;
+  }
+}
+
+/* Additional pause on hover */
+.hover\:animate-paused:hover .animate-scroll {
+  animation-play-state: paused;
+}
+
+
+/* ================= FONT ================= */
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+/* ================= KEYFRAMES ================= */
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(calc(-100% / 4));
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+@keyframes scrollr {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(calc(100% / 4));
+  }
+}
+
+@keyframes move-forever {
+  0% {
+    transform: translate3d(-90px, 0, 0);
+  }
+  100% {
+    transform: translate3d(85px, 0, 0);
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInZoom {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(5rem);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeSlideLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-5rem);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeSlideRight {
+  0% {
+    opacity: 0;
+    transform: translateX(5rem);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ================= ANIMATION CLASSES ================= */
+
+.test {
+  animation: float 1s infinite;
+}
+
+.float {
+  animation: float 1.5s ease-in-out infinite;
+}
+
+.fade-in {
+  animation: fadeIn 1.5s ease-in forwards;
+}
+
+.fade-in-zoom {
+  animation: fadeInZoom 1s ease-out forwards;
+}
+
+.fade-slide-up {
+  animation: fadeSlideUp 1.5s ease-out forwards;
+}
+
+.fade-slide-left {
+  animation: fadeSlideLeft 1s ease-out forwards;
+}
+
+.fade-slide-right {
+  animation: fadeSlideRight 1s ease-out forwards;
+}
+
+.scroll {
+  animation: scroll 5s linear infinite;
+}
+
+.scrollr {
+  animation: scrollr 5s linear infinite;
+}
+
+.move-forever {
+  animation: move-forever 25s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
+}
+
+.move-forever-7s {
+  animation: move-forever 7s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
+}
+
+.move-forever-10s {
+  animation: move-forever 10s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
+}
+
+.move-forever-13s {
+  animation: move-forever 13s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
+}
+
+.move-forever-20s {
+  animation: move-forever 20s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
+}
+
+/* Slide Down Animation */
+@keyframes slideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slideDown {
+  animation: slideDown 0.3s ease-out forwards;
+}
+
+button{
+  cursor: pointer;
+}
+
+/* ---------------- MARQUEE ---------------- */
+
+@keyframes marquee {
+
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+
+}
+
+.animate-marquee {
+  animation: marquee 35s linear infinite;
+  width: max-content;
+}
+
+/* Pause animation */
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Smooth rendering */
+
+.animate-marquee * {
+  will-change: transform;
+}
+
+/* Optional premium glow */
+
+.promo-glow {
+  box-shadow:
+    0 0 20px rgba(34,211,238,.10),
+    inset 0 0 20px rgba(34,211,238,.05);
+}
